@@ -2,11 +2,11 @@ import glob
 
 from more_itertools import chunked
 
-from src.disk_utils import save_to_disk, load_from_disk
+from src.disk_utils import load_from_disk, save_to_disk
 from src.fetch_utils import fetch_all_pages
 
 
-def main():
+def main() -> None:
     use_gfn_endpoint = False
 
     # This file contains all of the known appIDs, as they were downloaded from the original GeForce end-point.

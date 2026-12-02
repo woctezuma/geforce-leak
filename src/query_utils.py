@@ -1,11 +1,16 @@
-def get_regional_vpc_id():
+def get_regional_vpc_id() -> str:
     # Reference: https://status.geforcenow.com/
     regional_vpc_id = "NP-SEA-01"
 
     return regional_vpc_id
 
 
-def get_query(cursor, is_slim_query=True, use_original_endpoint=True, app_ids=None):
+def get_query(
+    cursor: str,
+    is_slim_query: bool = True,
+    use_original_endpoint: bool = True,
+    app_ids: list[str] | None = None,
+) -> str:
     query_prefixe = "{"
 
     query_header = get_query_header(
@@ -27,11 +32,15 @@ def get_query(cursor, is_slim_query=True, use_original_endpoint=True, app_ids=No
     return query_prefixe + query_header + qery_metadata + query_content + query_suffixe
 
 
-def get_header_sep():
+def get_header_sep() -> str:
     return ", "
 
 
-def get_query_header(cursor, use_original_endpoint=True, app_ids=None):
+def get_query_header(
+    cursor: str,
+    use_original_endpoint: bool = True,
+    app_ids: list[str] | None = None,
+) -> str:
     if app_ids is None:
         app_ids = []
 
@@ -52,7 +61,7 @@ def get_query_header(cursor, use_original_endpoint=True, app_ids=None):
     return query_header
 
 
-def get_query_content(is_slim_query=True):
+def get_query_content(is_slim_query: bool = True) -> str:
     if is_slim_query:
         query_content = get_slim_query_content()
     else:
@@ -61,7 +70,7 @@ def get_query_content(is_slim_query=True):
     return query_content
 
 
-def get_slim_query_content():
+def get_slim_query_content() -> str:
     query_content = """
         items {
           id          
@@ -84,7 +93,7 @@ def get_slim_query_content():
     return query_content
 
 
-def get_full_query_content():
+def get_full_query_content() -> str:
     query_content = """
         items {
           osType
@@ -160,7 +169,7 @@ def get_full_query_content():
     return query_content
 
 
-def main():
+def main() -> None:
     for is_slim_query in [False, True]:
         query_input = get_query(
             "", is_slim_query=is_slim_query, use_original_endpoint=False
