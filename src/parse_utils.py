@@ -1,14 +1,16 @@
+from typing import Any
+
 from src.duplicate_utils import sort_data
-from src.filter_utils import get_store_suffixe, get_store_id
+from src.filter_utils import get_store_id, get_store_suffixe
 
 
 def parse_data(
-    data,
-    target_store_name="Epic Games Store",
-    trim_output=True,
-    sort_output=True,
-    verbose=False,
-):
+    data: list[dict[str, Any]],
+    target_store_name: str = "Epic Games Store",
+    trim_output: bool = True,
+    sort_output: bool = True,
+    verbose: bool = False,
+) -> list[dict[str, str]]:
     apps = list()
 
     for app in data:
@@ -37,7 +39,9 @@ def parse_data(
     return apps
 
 
-def parse_title(app, target_store_name="Epic Games Store", trim_output=True):
+def parse_title(
+    app: dict[str, Any], target_store_name: str = "Epic Games Store", trim_output: bool = True
+) -> str:
     title = app["title"]
 
     if trim_output and len(target_store_name) > 0:
@@ -49,17 +53,20 @@ def parse_title(app, target_store_name="Epic Games Store", trim_output=True):
     return title
 
 
-def parse_developer(app):
+def parse_developer(app: dict[str, Any]) -> str:
     return app["developerName"]
 
 
-def parse_publisher(app):
+def parse_publisher(app: dict[str, Any]) -> str:
     return app["publisherName"]
 
 
 def parse_app_id(
-    app, target_store_name="Epic Games Store", trim_output=True, verbose=False
-):
+    app: dict[str, Any],
+    target_store_name: str = "Epic Games Store",
+    trim_output: bool = True,
+    verbose: bool = False,
+) -> str:
     target_store_id = get_store_id(target_store_name)
 
     all_app_ids = []
@@ -84,7 +91,9 @@ def parse_app_id(
     return app_id
 
 
-def parse_release_date(app, trim_output=True, verbose=False):
+def parse_release_date(
+    app: dict[str, Any], trim_output: bool = True, verbose: bool = False
+) -> str:
     all_release_dates = []
     for date_element in app["computedValues"].values():
         if date_element is not None:

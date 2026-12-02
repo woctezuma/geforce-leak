@@ -1,15 +1,20 @@
-def get_rival_stores():
+from typing import Any
+
+
+def get_rival_stores() -> list[str]:
     rival_stores = ["Epic Games Store", "Steam"]
     return rival_stores
 
 
-def get_store_id(store_name):
+def get_store_id(store_name: str) -> str:
     first_word = store_name.split(" ")[0]
     first_word_in_upper_case = first_word.upper()
     return first_word_in_upper_case
 
 
-def filter_in_by_store(data, target_store_name="Epic Games Store"):
+def filter_in_by_store(
+    data: list[dict[str, Any]], target_store_name: str = "Epic Games Store"
+) -> list[dict[str, Any]]:
     target_store_id = get_store_id(target_store_name)
 
     apps = list()
@@ -23,7 +28,9 @@ def filter_in_by_store(data, target_store_name="Epic Games Store"):
     return apps
 
 
-def filter_out_by_store(data, excluded_store_name="Steam"):
+def filter_out_by_store(
+    data: list[dict[str, Any]], excluded_store_name: str = "Steam"
+) -> list[dict[str, Any]]:
     excluded_store_id = get_store_id(excluded_store_name)
 
     apps = list()
@@ -37,12 +44,14 @@ def filter_out_by_store(data, excluded_store_name="Steam"):
     return apps
 
 
-def get_store_suffixe(store_name):
+def get_store_suffixe(store_name: str) -> str:
     store_suffixe = f" - {store_name}"
     return store_suffixe
 
 
-def filter_out_by_title(data, excluded_store_name="Steam", verbose=False):
+def filter_out_by_title(
+    data: list[dict[str, Any]], excluded_store_name: str = "Steam", verbose: bool = False
+) -> list[dict[str, Any]]:
     excluded_store_suffixe = get_store_suffixe(excluded_store_name)
 
     apps = list()

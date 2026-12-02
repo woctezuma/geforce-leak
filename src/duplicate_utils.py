@@ -1,9 +1,14 @@
-def sort_data(data):
+from typing import Any
+
+
+def sort_data(data: list[dict[str, Any]]) -> list[dict[str, Any]]:
     data.sort(key=lambda x: (x["name"], x["id"], x["date"]))
     return data
 
 
-def deduplicate_data(data, sort_output=True):
+def deduplicate_data(
+    data: list[dict[str, Any]], sort_output: bool = True
+) -> list[dict[str, Any]]:
     # Caveat: the order of the list is lost due to the process of de-duplication!
     # Reference: https://stackoverflow.com/a/38521207/
     data = [dict(s) for s in set(frozenset(d.items()) for d in data)]
@@ -14,7 +19,7 @@ def deduplicate_data(data, sort_output=True):
     return data
 
 
-def cluster_data(data):
+def cluster_data(data: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     clusters = dict()
 
     for app in data:
@@ -28,14 +33,16 @@ def cluster_data(data):
     return clusters
 
 
-def identify_issues(clusters):
+def identify_issues(clusters: dict[str, list[dict[str, Any]]]) -> list[str]:
     # An "issue" means here that there are several apps with the same name.
     issues = [name for name in clusters if len(clusters[name]) > 1]
 
     return issues
 
 
-def merge_data(data, sort_output=True, verbose=False):
+def merge_data(
+    data: list[dict[str, Any]], sort_output: bool = True, verbose: bool = False
+) -> list[dict[str, Any]]:
     clusters = cluster_data(data)
     issues = identify_issues(clusters)
 
@@ -49,7 +56,11 @@ def merge_data(data, sort_output=True, verbose=False):
     return merged_data
 
 
-def merge_apps_without_issue(data, issues, merged_data=None):
+def merge_apps_without_issue(
+    data: list[dict[str, Any]],
+    issues: list[str],
+    merged_data: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
     if merged_data is None:
         merged_data = list()
 
@@ -62,7 +73,12 @@ def merge_apps_without_issue(data, issues, merged_data=None):
     return merged_data
 
 
-def merge_apps_with_issues(clusters, issues, merged_data=None, verbose=False):
+def merge_apps_with_issues(
+    clusters: dict[str, list[dict[str, Any]]],
+    issues: list[str],
+    merged_data: list[dict[str, Any]] | None = None,
+    verbose: bool = False,
+) -> list[dict[str, Any]]:
     if merged_data is None:
         merged_data = list()
 
@@ -78,7 +94,9 @@ def merge_apps_with_issues(clusters, issues, merged_data=None, verbose=False):
     return merged_data
 
 
-def split_problematic_apps(cluster_content):
+def split_problematic_apps(
+    cluster_content: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     partial_apps = []
     complete_apps = []
 
@@ -93,7 +111,11 @@ def split_problematic_apps(cluster_content):
     return partial_apps, complete_apps
 
 
-def add_some_partial_apps(partial_apps, complete_apps, verbose=False):
+def add_some_partial_apps(
+    partial_apps: list[dict[str, Any]],
+    complete_apps: list[dict[str, Any]],
+    verbose: bool = False,
+) -> list[dict[str, Any]]:
     for app in partial_apps:
         to_remove = False
 
