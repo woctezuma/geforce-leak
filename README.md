@@ -1,5 +1,7 @@
 # GeForce Leak
 
+> **Status: no longer functional against live Nvidia endpoints.** The leak has been plugged and the backup data is heavily constrained. This repository is kept for historical reference, see the [disclaimer](#disclaimer) below.
+
 This repository contains Python code to fetch data from [the GeForce leak][medium-post].
 
 ![Search results for Hollow][wiki-cover]
@@ -28,6 +30,8 @@ pip install -r requirements.txt
 python download_geforce_data.py
 ```
 
+**Note:** this script targets the original Nvidia endpoint, which has been dead since the leak was plugged, so it can no longer fetch data. The backup endpoint is now the default throughout the code.
+
 Alternatively, you can find the data as `v0.1` in the ["Releases" section][github-releases] of this repository.
 
 - Run the following script to filter GeForce data by stores, e.g. "Epic Games Store" or "Steam":
@@ -45,9 +49,17 @@ python query_geforce_backup.py
 
 Alternatively, you can find the data as `v0.2` in the ["Releases" section][github-releases] of this repository.
 
+- Run the following script to estimate how many known appIDs are still returned by the backup endpoint:
+
+```bash
+python validate_app_ids.py --sample-size 25
+```
+
 ## Results
 
 Disclaimer: the results are purged of any entry about Ubisoft, to avoid [any possible DMCA issue][pcgamer-article-dmca].
+
+The linked gists are static snapshots generated from `data/app_ids.json` (last updated on September 19, 2021), and may not reflect the current, constrained backup data. Run `python validate_app_ids.py` to estimate how much of the known data is still accessible.
 
 Here is a list of games which have an id on [the Epic Games Store][epic-store]:
 - [the whole list][gist-epic]

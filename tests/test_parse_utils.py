@@ -51,7 +51,9 @@ def test_parse_app_id():
 
 
 def test_parse_app_id_picks_last_of_sorted_ids():
-    app = make_app(storeIds=[{"store": "EPIC", "id": "b"}, {"store": "EPIC", "id": "a"}])
+    app = make_app(
+        storeIds=[{"store": "EPIC", "id": "b"}, {"store": "EPIC", "id": "a"}]
+    )
     assert parse_app_id(app) == "b"
 
 
@@ -81,13 +83,17 @@ def test_parse_release_date_picks_latest():
 
 
 def test_parse_release_date_tbd_becomes_empty_when_trimmed():
-    app = make_app(computedValues={"earliestReleaseDate": "TBD", "earliestStreetDate": None})
+    app = make_app(
+        computedValues={"earliestReleaseDate": "TBD", "earliestStreetDate": None}
+    )
     assert parse_release_date(app, trim_output=True) == ""
     assert parse_release_date(app, trim_output=False) == "TBD"
 
 
 def test_parse_release_date_all_none():
-    app = make_app(computedValues={"earliestReleaseDate": None, "earliestStreetDate": None})
+    app = make_app(
+        computedValues={"earliestReleaseDate": None, "earliestStreetDate": None}
+    )
     assert parse_release_date(app) == ""
 
 

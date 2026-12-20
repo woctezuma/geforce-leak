@@ -50,7 +50,9 @@ def get_store_suffixe(store_name: str) -> str:
 
 
 def filter_out_by_title(
-    data: list[dict[str, Any]], excluded_store_name: str = "Steam", verbose: bool = False
+    data: list[dict[str, Any]],
+    excluded_store_name: str = "Steam",
+    verbose: bool = False,
 ) -> list[dict[str, Any]]:
     excluded_store_suffixe = get_store_suffixe(excluded_store_name)
 

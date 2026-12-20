@@ -4,8 +4,10 @@ import requests
 
 from src.query_utils import get_query
 
+DEFAULT_TIMEOUT = 30
 
-def get_geforce_url(use_original_endpoint: bool = True) -> str:
+
+def get_geforce_url(use_original_endpoint: bool = False) -> str:
     if use_original_endpoint:
         geforce_url = get_geforce_original_url()
     else:
@@ -26,9 +28,9 @@ def get_geforce_backup_url() -> str:
 def fetch_page(
     cursor: str = "",
     is_slim_query: bool = True,
-    use_original_endpoint: bool = True,
+    use_original_endpoint: bool = False,
     app_ids: list[str] | None = None,
-) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     geforce_url = get_geforce_url(use_original_endpoint=use_original_endpoint)
 
     print(f"Cursor: {cursor}")
@@ -43,21 +45,20 @@ def fetch_page(
     r = requests.post(
         url=geforce_url,
         json={"query": query},
+        timeout=DEFAULT_TIMEOUT,
     )
-    if r.ok:
-        data = r.json()
-        item_info = data["data"]["apps"]["items"]
-        page_info = data["data"]["apps"]["pageInfo"]
-    else:
-        item_info = None
-        page_info = None
+    r.raise_for_status()
+
+    data = r.json()
+    item_info = data["data"]["apps"]["items"]
+    page_info = data["data"]["apps"]["pageInfo"]
 
     return item_info, page_info
 
 
 def fetch_all_pages(
     is_slim_query: bool = True,
-    use_original_endpoint: bool = True,
+    use_original_endpoint: bool = False,
     app_ids: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     data = []
