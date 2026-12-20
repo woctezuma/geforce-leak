@@ -7,7 +7,13 @@ from src.print_utils import (
 
 
 def test_headers():
-    assert get_full_headers() == ["appID", "releaseDate", "title", "developerName", "publisherName"]
+    assert get_full_headers() == [
+        "appID",
+        "releaseDate",
+        "title",
+        "developerName",
+        "publisherName",
+    ]
     assert get_slim_headers() == ["id", "date", "name", "dev", "pub"]
 
 
@@ -16,7 +22,9 @@ def test_standardize_str():
 
 
 def test_print_results(capsys):
-    data = [{"id": "1", "date": "2023-01-01", "name": "Game", "dev": "Dev", "pub": "Pub"}]
+    data = [
+        {"id": "1", "date": "2023-01-01", "name": "Game", "dev": "Dev", "pub": "Pub"}
+    ]
     print_results(data)
     out = capsys.readouterr().out.splitlines()
     assert out[0] == "appID,releaseDate,title,developerName,publisherName"

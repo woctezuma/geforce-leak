@@ -40,7 +40,9 @@ def parse_data(
 
 
 def parse_title(
-    app: dict[str, Any], target_store_name: str = "Epic Games Store", trim_output: bool = True
+    app: dict[str, Any],
+    target_store_name: str = "Epic Games Store",
+    trim_output: bool = True,
 ) -> str:
     title = app["title"]
 

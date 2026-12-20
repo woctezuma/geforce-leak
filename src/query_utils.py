@@ -8,16 +8,16 @@ def get_regional_vpc_id() -> str:
 def get_query(
     cursor: str,
     is_slim_query: bool = True,
-    use_original_endpoint: bool = True,
+    use_original_endpoint: bool = False,
     app_ids: list[str] | None = None,
 ) -> str:
-    query_prefixe = "{"
+    query_prefix = "{"
 
     query_header = get_query_header(
         cursor, use_original_endpoint=use_original_endpoint, app_ids=app_ids
     )
 
-    qery_metadata = """{
+    query_metadata = """{
         numberReturned
         pageInfo {
           hasNextPage
@@ -27,9 +27,9 @@ def get_query(
 
     query_content = get_query_content(is_slim_query=is_slim_query)
 
-    query_suffixe = "} }"
+    query_suffix = "} }"
 
-    return query_prefixe + query_header + qery_metadata + query_content + query_suffixe
+    return query_prefix + query_header + query_metadata + query_content + query_suffix
 
 
 def get_header_sep() -> str:
@@ -38,7 +38,7 @@ def get_header_sep() -> str:
 
 def get_query_header(
     cursor: str,
-    use_original_endpoint: bool = True,
+    use_original_endpoint: bool = False,
     app_ids: list[str] | None = None,
 ) -> str:
     if app_ids is None:
@@ -171,9 +171,7 @@ def get_full_query_content() -> str:
 
 def main() -> None:
     for is_slim_query in [False, True]:
-        query_input = get_query(
-            "", is_slim_query=is_slim_query, use_original_endpoint=False
-        )
+        query_input = get_query("", is_slim_query=is_slim_query)
         print(query_input)
 
     return
